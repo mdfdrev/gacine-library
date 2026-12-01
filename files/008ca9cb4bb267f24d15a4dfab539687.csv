@@ -1,0 +1,5 @@
+﻿source_id,official_rating,rating_scale,record_count,arithmetic_mean_of_exported_records,median_of_exported_records,mode_of_exported_records,minimum,maximum,has_body_count,no_body_count,hidden_count,exact_date_count,relative_date_count,seven_day_record_count,low_rating_rule,low_rating_count,high_rating_rule,high_rating_count,low_rating_percent,high_rating_percent
+SG,4.1,5,303,4.1254,5,[5],1,5,195,108,0,182,121,4,1-2 من 5,51,4-5 من 5,237,16.83,78.22
+SB,8.6,10,693,8.6941,10,[10],1,10,307,385,1,693,0,2,1-5 من 10,55,9-10 من 10,485,7.94,69.99
+EG,4.4,5,224,4.3884,5.0,[5],1,5,144,80,0,0,224,1,1-2 من 5,22,4-5 من 5,187,9.82,83.48
+EB,8.4,10,679,8.5994,9,[10.0],1,10.0,307,371,1,679,0,2,1-5 من 10,58,9-10 من 10,466,8.54,68.63
