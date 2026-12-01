@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>مكتبة ملفات غسن</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #faf9f6; color: #202d27; font: 16px/1.65 system-ui, sans-serif }
+    main { margin: 0 auto; max-width: 1120px; padding: 38px 28px 56px }
+    header { border-bottom: 2px solid #255a49; margin-bottom: 22px }
+    h1 { font-size: clamp(1.9rem, 4.7vw, 3.1rem); margin: 0; color: #154f3c }
+    header p { margin: 5px 0 16px; color: #47584f }
+    footer { margin-top: 32px; padding: 16px 0; border-top: 1px solid #ccd5cd; color: #4b5d51 }
+    footer a { margin-inline-end: .4em }
+    .controls { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin: 1rem 0 }
+    label { min-width: 0; font-size: .86rem; color: #394f43 }
+    input, select, button { font: inherit; color: #173b2d }
+    input, select { display: block; width: 100%; min-height: 45px; padding: 9px 12px; margin-top: 3px; border: 1px solid #acbbb1; border-radius: 6px; background: white }
+    a { color: #076045; text-underline-offset: 4px }
+    :focus-visible { outline: 3px solid #b17b19; outline-offset: 2px }
+    ul { padding: 0; margin: 4px 0 14px; list-style: none }
+    li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 16px; border-bottom: 1px solid #d9dfd8; padding: 12px 2px }
+    li a.name { font-weight: 650; font-size: 1.07rem; overflow-wrap: anywhere }
+    small { display: block; color: #4b5d51; font-size: .86rem; overflow-wrap: anywhere }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: center; margin-top: 18px }
+    button { background: white; border: 1px solid #acbbb1; border-radius: 6px; padding: 7px 17px; cursor: pointer }
+    button:disabled { opacity: .5; cursor: auto }
+    #result { margin: 10px 0 5px; color: #4b5d51; font-size: .92rem }
+    .textlink { font-size: .86rem; white-space: nowrap }
+    #empty { padding: 2rem 0 }
+    [hidden] { display: none }
+    @media (max-width: 700px) {
+      main { padding: 22px 15px }
+      .controls { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+      .controls label:first-child { grid-column: span 2 }
+      li { gap: 8px; align-items: start }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header><h1>مكتبة غسن</h1><p>تصفّح المواقع والملفات المتاحة للعموم.</p></header>
+  <div class="controls">
+    <label>البحث<input type="search" id="search" placeholder="اسم ملف أو مشروع أو قطاع" autocomplete="off"></label>
+    <label>القطاع<select id="sector"><option value="">جميع القطاعات</option></select></label>
+    <label>نوع الملف<select id="type"><option value="">جميع الأنواع</option></select></label>
+  </div>
+  <noscript>فعّل جافاسكربت في المتصفح لعرض فهرس المكتبة.</noscript>
+  <p aria-live="polite" id="result"></p>
+  <ul id="files"></ul>
+  <p id="empty" hidden>ما لقينا ملفًا بهذه الكلمات. جرّب اسم المشروع أو غيّر القطاع.</p>
+  <nav aria-label="تصفح النتائج" id="pagination" hidden>
+    <button id="previous">السابق</button><span id="page"></span><button id="next">التالي</button>
+  </nav>
+  <footer><a href="https://github.com/mdfdrev/gacine-company-knowledge">فتح المكتبة الكاملة الخاصة</a><span>يتطلب الدخول بحساب GitHub لديه صلاحية الوصول.</span></footer>
+</main>
+<script type="application/json" id="data">[{"name":"مجموعة غسن","type":"موقع","url":"https://group.gacinecontracting.com","projects":[],"sectors":["المجموعة"],"aliases":[],"action":"فتح"},{"name":"غسن للمقاولات","type":"موقع","url":"https://gacinecontracting.com","projects":[],"sectors":["المقاولات والمشاريع"],"aliases":[],"action":"فتح"},{"name":"فنادق غسن","type":"موقع","url":"https://gacinehotel.com","projects":[],"sectors":["الفنادق"],"aliases":[],"action":"فتح"},{"name":"غسن وود","type":"موقع","url":"https://gacinewood.com","projects":[],"sectors":["غسن وود"],"aliases":[],"action":"فتح"},{"name":"عيادات غسن","type":"موقع","url":"https://ghasnclinics.com","projects":[],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"دليل فنادق غسن","type":"موقع","url":"https://guide.gacinehotel.com","projects":[],"sectors":["الفنادق"],"aliases":[],"action":"فتح"},{"name":"استعراض أعمال وردة","type":"موقع","url":"https://wardh-portfolio.gacinecontra-3882.chatgpt.site","projects":[],"sectors":["المجموعة"],"aliases":[],"action":"فتح"},{"name":"ثنايا","type":"موقع","url":"https://thanaya.gacinecontra-3882.chatgpt.site","projects":[],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"استوديو رصف الشروق","type":"موقع","url":"https://shorouq.gacinecontracting.com","projects":[],"sectors":["المقاولات والمشاريع"],"aliases":[],"action":"فتح"},{"name":"عرض مقترحات شارع الشروق","type":"موقع","url":"https://shorouq-interactive-studio.gacinecontra-3882.chatgpt.site","projects":[],"sectors":["المقاولات والمشاريع"],"aliases":[],"action":"فتح"},{"name":"تصميم شارع الشروق","type":"موقع","url":"https://gacine-shorouq-street.gacinecontra-3882.chatgpt.site","projects":[],"sectors":["المقاولات والمشاريع"],"aliases":[],"action":"فتح"},{"name":"عرض فندق الواجهتين","type":"موقع","url":"https://funduq-alwajhatayn.gacinecontra-3882.chatgpt.site","projects":[],"sectors":["الفنادق"],"aliases":[],"action":"فتح"},{"name":"عرض بيت العمر","type":"موقع","url":"https://ruba-family-home.gacinecontra-3882.chatgpt.site","projects":[],"sectors":["المقاولات والمشاريع"],"aliases":[],"action":"فتح"},{"name":"cover-compliance.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/cover-compliance.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"logo_purple.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/logo_purple.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"cover-setup-materials.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/cover-setup-materials.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"cover-presence.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/cover-presence.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"pattern_tile_purple.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/pattern_tile_purple.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"cover-bundle-clinic.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/cover-bundle-clinic.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"cover-acceptance.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/cover-acceptance.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"cover-bundle-dentist.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/cover-bundle-dentist.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"logo_white.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/logo_white.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"cover-materials.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/cover-materials.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"cover-operations.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/cover-operations.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"tooth_purple.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/tooth_purple.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"pattern_tile_white.png","type":"صور","url":"https://thanaya.gacinecontra-3882.chatgpt.site/assets/pattern_tile_white.png","projects":["ثنايا"],"sectors":["العيادات وثنايا"],"aliases":[],"action":"فتح"},{"name":"AspektaVF.woff2","type":"WOFF2","url":"https://shorouq.gacinecontracting.com/assets/AspektaVF.woff2","projects":["استوديو رصف الشروق"],"sectors":["المقاولات والمشاريع"],"aliases":[],"action":"فتح"},{"name":"Lalezar-Regular.ttf","type":"TTF","url":"https://shorouq.gacinecontracting.com/assets/Lalezar-Regular.ttf","projects":["استوديو رصف الشروق"],"sectors":["المقاولات والمشاريع"],"aliases":[],"action":"فتح"},{"name":"OFL.txt","type":"TXT","url":"https://shorouq.gacinecontracting.com/assets/OFL-Lalezar.txt","projects":["استوديو رصف الشروق"],"sectors":["المقاولات والمشاريع"],"aliases":[],"action":"فتح"},{"name":"Shorouq_Width_Section_Concept_v03.dxf","type":"DXF","url":"https://gacine-shorouq-street.gacinecontra-3882.chatgpt.site/cad/Shorouq_Width_Section_Concept_v03.dxf","projects":["تصميم شارع الشروق"],"sectors":["المقاولات والمشاريع"],"aliases":[],"action":"فتح"}]</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("data").textContent);
+const number = new Intl.NumberFormat("ar-SA");
+const perPage = 30;
+let page = 0;
+let results = [];
+
+function fold(value) {
+  return value.normalize("NFKC")
+    .replace(/[\u0610-\u061a\u064b-\u065f\u0670\u0640]/g, "")
+    .replace(/[إأآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLocaleLowerCase();
+}
+for (const item of data) {
+  item.search = fold([item.name, ...item.sectors, ...item.projects, ...item.aliases, item.type].join(" "));
+}
+
+function populate(id, values) {
+  const sorted = Array.from(new Set(values)).sort((a, b) => a.localeCompare(b, "ar"));
+  for (const value of sorted) byId(id).add(new Option(value, value));
+}
+populate("sector", data.flatMap(item => item.sectors));
+populate("type", data.map(item => item.type));
+
+function makeLink(label, url, className) {
+  const anchor = document.createElement("a");
+  anchor.textContent = label;
+  anchor.href = url;
+  anchor.className = className;
+  return anchor;
+}
+
+function render() {
+  const start = page * perPage;
+  const total = results.length;
+  const shown = results.slice(start, start + perPage);
+  byId("result").textContent = total
+    ? "عرض " + number.format(start + 1) + " إلى " + number.format(start + shown.length) + " من " + number.format(total)
+    : "لا توجد نتائج";
+  byId("empty").hidden = total > 0;
+  const rows = document.createDocumentFragment();
+  for (const item of shown) {
+    const row = document.createElement("li");
+    const details = document.createElement("div");
+    const metadata = document.createElement("small");
+    metadata.textContent = [item.projects[0], item.type, item.action].filter(Boolean).join(" · ");
+    const link = makeLink(item.name, item.url, "name");
+    if (item.action === "تنزيل" && link.origin === location.origin) link.download = "";
+    details.append(link, metadata);
+    row.append(details);
+    if (item.excerpt) row.append(makeLink("النص المستخرج", item.excerpt, "textlink"));
+    rows.append(row);
+  }
+  byId("files").replaceChildren(rows);
+  byId("pagination").hidden = total <= perPage;
+  byId("previous").disabled = page === 0;
+  byId("next").disabled = start + shown.length >= total;
+  byId("page").textContent = total ? "صفحة " + number.format(page + 1) + " من " + number.format(Math.ceil(total / perPage)) : "";
+}
+
+function filter() {
+  const terms = fold(byId("search").value).trim().split(/\s+/).filter(Boolean);
+  const sector = byId("sector").value;
+  const type = byId("type").value;
+  results = data.filter(item => (!sector || item.sectors.includes(sector))
+    && (!type || item.type === type) && terms.every(word => item.search.includes(word)));
+  page = 0;
+  render();
+}
+byId("search").addEventListener("input", filter);
+for (const id of ["sector", "type"]) byId(id).addEventListener("change", filter);
+for (const [id, step] of [["previous", -1], ["next", 1]]) {
+  byId(id).addEventListener("click", () => {
+    page += step;
+    render();
+    byId("result").scrollIntoView({block:"start"});
+  });
+}
+filter();
+</script>
+</body>
+</html>
